@@ -41,4 +41,5 @@ jobs:
         run: |
             cd app_python/
             # Reference: https://docs.pytest.org/en/stable/
-            pytest
+            # Run in quiet mode(Decrease verbosity)
+            pytest -q -vv
