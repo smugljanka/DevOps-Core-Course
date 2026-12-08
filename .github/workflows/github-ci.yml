@@ -76,7 +76,7 @@ jobs:
         - uses: docker/build-push-action@v6
           with:
             context: ./app_python
-            push: ${{ env.RELEASE_TAG != '' }}   # пушим только если git тэг указан
+            push: true
             tags: ${{ steps.meta.outputs.tags }}
             cache-from: type=gha
             cache-to: type=gha,mode=max
