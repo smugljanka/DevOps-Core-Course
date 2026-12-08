@@ -11,7 +11,7 @@ concurrency:                       # ♻️ cancel superseded runs on the same P
 
 jobs:
   test:
-    runs-on: [self-hosted, linux, X6464]
+    runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
