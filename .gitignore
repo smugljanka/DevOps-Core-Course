@@ -18,6 +18,7 @@ test/
 .venv/
 venv/
 __pycache__/
+.pytest_cache/
 *.pyc
 node_modules/
 .DS_Store

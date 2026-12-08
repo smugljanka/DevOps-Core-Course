@@ -1,6 +1,6 @@
 name: Python CI                    # 👁️ shown in the Actions tab
 run-name: ${{ github.actor }} is testing out GitHub Actions
-on:
+on:                                # triggers
   push:
     branches: [ master ]
   pull_request:
@@ -15,6 +15,7 @@ concurrency:                       # ♻️ cancel superseded runs on the same P
 jobs:
   test:
     runs-on: [self-hosted, linux]
+    permissions: { contents: read }
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
@@ -43,3 +44,31 @@ jobs:
             # Reference: https://docs.pytest.org/en/stable/
             # Run in quiet mode(Decrease verbosity)
             pytest -q -vv
+
+  docker:
+    needs: test
+    runs-on: [self-hosted, linux]
+    permissions: { contents: read, packages: write }
+
+    steps:
+        - uses: actions/checkout@v4
+        - uses: docker/login-action@v3
+          with:
+            registry: ghcr.io
+            username: ${{ github.actor }}
+            password: ${{ secrets.GITHUB_TOKEN }}    # 🔒 ephemeral, no secret to rotate
+        - uses: docker/metadata-action@v5
+          id: meta
+          with:
+            images: ghcr.io/${{ github.actor }}/devops-info-service
+            tags: |
+                type=semver,pattern={{version}}
+                type=sha,prefix=git-
+                type=raw,value=latest,enable={{is_default_branch}}
+        - uses: docker/build-push-action@v6
+          with:
+            context: ./app_python
+            push: true
+            tags: ${{ steps.meta.outputs.tags }}
+            cache-from: type=gha
+            cache-to: type=gha,mode=max
