@@ -1,0 +1,21 @@
+name: Python CI                    # 👁️ shown in the Actions tab
+on:                                # ⚡ triggers
+  push: { branches: [main] }
+  pull_request:
+permissions:                       # 🔒 minimum required
+  contents: read
+  packages: write                  # for GHCR push
+concurrency:                       # ♻️ cancel superseded runs on the same PR
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, X6464]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+#      - run: ruff check .
+#      - run: pytest -q

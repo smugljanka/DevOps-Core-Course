@@ -1,0 +1,2 @@
+# False positive: Trivy reads pip's internal vendor manifest rather than environment truth
+CVE-2025-47273
