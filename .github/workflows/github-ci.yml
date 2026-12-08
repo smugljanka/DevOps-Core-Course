@@ -1,8 +1,10 @@
 name: Python CI                    # 👁️ shown in the Actions tab
 run-name: ${{ github.actor }} is testing out GitHub Actions
-on:                                # ⚡ triggers
-  push: { branches: [master] }
+on:
+  push:
+    branches: [ $default-branch ]
   pull_request:
+    branches: [ $default-branch ]
 permissions:                       # 🔒 minimum required
   contents: read
   packages: write                  # for GHCR push
@@ -16,14 +18,27 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
-      - name: Setup Python environment and enable pip caching
+      - name: Setup Python environment with pip caching enables
         uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip }
       - name: List files in the repository
-        run: |
-          ls -la ${{ github.workspace }}
+        run: ls -la ${{ github.workspace }}
       - name: Install dependencies
         run: |
-            cd app_python
-            pip install -r requirements.txt -r requirements-dev.txt
-      - run: flask --version
+            python -m pip install --upgrade pip
+            cd app_python/
+            if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+            if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
+      - name: Lint with flake8 
+        run: |
+            cd app_python/
+            # Reference: https://flake8.pycqa.org/en/latest/
+            # stop the build if there are Python syntax errors or undefined names
+            flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+            # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
+            flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+      - name: Test with pytest
+        run: |
+            cd app_python/
+            # Reference: https://docs.pytest.org/en/stable/
+            pytest

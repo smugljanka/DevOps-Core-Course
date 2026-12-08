@@ -1,0 +1,4 @@
+# Linter
+flake8
+# Python testing framework
+pytest
