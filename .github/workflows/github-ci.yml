@@ -2,7 +2,9 @@ name: Python CI                    # 👁️ shown in the Actions tab
 run-name: ${{ github.actor }} is testing out GitHub Actions
 on:                                # triggers
   push:
-    branches: [ master ]     # Runs for any push to master branch
+    branches: [ master ]        # Runs for any push to master branch
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+' # Matches strict semver like v1.2.3 (does not match v1.2)
 permissions:                       # 🔒 minimum required
   contents: read
   packages: write                  # for GHCR push
