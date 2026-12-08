@@ -1,6 +1,6 @@
 name: Python CI                    # 👁️ shown in the Actions tab
 on:                                # ⚡ triggers
-  push: { branches: [main] }
+  push: { branches: [master] }
   pull_request:
 permissions:                       # 🔒 minimum required
   contents: read
