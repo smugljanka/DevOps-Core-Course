@@ -23,5 +23,7 @@ jobs:
         run: |
           ls -la ${{ github.workspace }}
       - name: Install dependencies
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: |
+            cd app_python
+            pip install -r requirements.txt -r requirements-dev.txt
       - run: flask --version
