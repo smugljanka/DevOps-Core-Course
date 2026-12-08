@@ -15,6 +15,7 @@ LOG_FORMAT = "%(asctime)-15s %(levelname)s %(message)s"
 logging.basicConfig(format=LOG_FORMAT, level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
 # Application instance
 app = Flask(__name__)
 
@@ -81,7 +82,7 @@ def get_info():
             "uptime_seconds": uptime_seconds,
             "uptime_human": get_uptime_human(uptime_seconds),
             "current_time": dt.datetime.now(tz).isoformat(timespec="seconds"),
-            "timezone": tz.key,
+            "timezone": str(tz),
         },
         "request": {
             "client_ip": request.remote_addr,
