@@ -52,6 +52,3 @@ target/
 *.log
 README.md
 LICENSE
-
-# 7. Exclude Dockerfile itself
-Dockerfile.slim

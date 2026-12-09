@@ -1,3 +1,5 @@
+[![Python CI](https://github.com/smugljanka/DevOps-Core-Course/actions/workflows/github-ci.yml/badge.svg)](https://github.com/smugljanka/DevOps-Core-Course/actions/workflows/github-ci.yml)
+
 # Setup Lab1
 
 ## Docker build
@@ -6,8 +8,8 @@
 export VERSION=0.0.1
 docker build --tag devops-info-service:${VERSION}  .
 
-# всегда передвигаю тег main на последний собранный имедж
-docker tag devops-info-service:${VERSION} devops-info-service:main
+# всегда передвигаю тег latest на последний собранный имедж
+docker tag devops-info-service:${VERSION} devops-info-service:latest
 ```
 
 ## Docker run
