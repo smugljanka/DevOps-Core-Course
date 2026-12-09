@@ -59,7 +59,7 @@ jobs:
             pytest -q -vv
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@v0.77.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: './app_python'
