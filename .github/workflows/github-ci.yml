@@ -5,7 +5,9 @@ on:                                # Triggers: https://docs.github.com/en/action
   push:                            # 
     branches: [ master ]           # Runs for any push to master branch
     paths:                         # Запуск воркфлоу только если изменены файлы в app_python/ директории
-      - 'app_python/*'
+      - 'app_python/**.py'
+      - 'requirements*.txt'
+      - 'Dockerfile'
   pull_request:
     types: [opened, reopened]
     branches: [ master ]           # Runs for PR to master branch
@@ -55,6 +57,16 @@ jobs:
             # Reference: https://docs.pytest.org/en/stable/
             # Run in quiet mode(Decrease verbosity)
             pytest -q -vv
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.77.0
+        with:
+          scan-type: 'fs'
+          scan-ref: './app_python'
+          severity: 'CRITICAL,HIGH'
+          exit-code: 1
+          ignore-unfixed: true
+          format: 'table'
 
   docker_build_push:
     needs: test
