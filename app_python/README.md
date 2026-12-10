@@ -99,3 +99,16 @@ flowchart LR:
 - `📦 Publish` — GHCR (free for public, GitHub-native, GITHUB_TOKEN).
 
 </details>
+
+## Resources
+
+### Links
+
+- [Github Actions references](https://docs.github.com/actions)
+- [Trivy](https://github.com/aquasecurity/trivy)
+- [SemVer](https://semver.org/)
+- [Pytest references](https://docs.pytest.org/en/stable/index.html)
+- Github Actions 🛠️ Local tooling:
+  - [act](https://github.com/nektos/act) (run Actions locally)
+  - [actionlint](https://github.com/rhysd/actionlint) (lint workflows)
+  - [gh](https://cli.github.com/) (gh run watch)

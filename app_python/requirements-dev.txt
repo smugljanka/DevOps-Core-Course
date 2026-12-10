@@ -1,4 +1,5 @@
 # Linter
 flake8
-# Python testing framework
+# Python testing framework with coverage
 pytest
+pytest-cov

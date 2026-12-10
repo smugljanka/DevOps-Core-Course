@@ -1,25 +1,32 @@
-# Student-produced artifacts — live in fork, not upstream
-#app_python/
-app_go/
-k8s/
-ansible/
-terraform/
-monitoring/
-submissions/
-#.github/workflows/
-
-# Instructor-only reference submissions (dry-run outputs)
-refs/
-
-# Old / scratch
-test/
-
-# Dev artifacts
-.venv/
+.idea/
+.vscode/
 venv/
-__pycache__/
-.pytest_cache/
+.venv/
+
+*/*.retry
+*.retry
+
+*.logs
+*.log
+*/*.log
+
+*~
+*.tmp
+temp
+
+# Mac folder attribute file
+.DS-Store
+
+__pycache__
+*/__pycache__
 *.pyc
-node_modules/
-.DS_Store
+.pytest_cache/
+
+.coverage
+*.xml
+*/*.xml
+
+
+*.tar.gz
+
 .env
