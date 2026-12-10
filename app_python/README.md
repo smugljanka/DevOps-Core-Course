@@ -48,6 +48,30 @@ cd -
 rm -rf trivy_src
 ```
 
+Сканирование на уязвимости локально
+
+```shell
+trivy fs ./app_python
+
+2026-12-10T14:59:07+02:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T14:59:07+02:00	INFO	[secret] Secret scanning is enabled
+2026-12-10T14:59:07+02:00	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-10T14:59:07+02:00	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-10T14:59:09+02:00	INFO	Number of language-specific files	num=1
+2026-12-10T14:59:09+02:00	INFO	[pip] Detecting vulnerabilities...
+
+Report Summary
+
+┌──────────────────┬──────┬─────────────────┬─────────┐
+│      Target      │ Type │ Vulnerabilities │ Secrets │
+├──────────────────┼──────┼─────────────────┼─────────┤
+│ requirements.txt │ pip  │        0        │    -    │
+└──────────────────┴──────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+```
+
 Run scanning of the image:
 
 ```shell
