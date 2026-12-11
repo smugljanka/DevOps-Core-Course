@@ -18,7 +18,7 @@ on:                                # Triggers: https://docs.github.com/en/action
   workflow_dispatch:               # Manually run workflow
 
 env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true # Fix Node 20 deprecation warnings
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true # Fix Node 20 deprecation warnings
 
 permissions:                       # 🔒 minimum required
   contents: read
