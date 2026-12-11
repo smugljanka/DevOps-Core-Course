@@ -17,6 +17,9 @@ on:                                # Triggers: https://docs.github.com/en/action
     branches: [ master ]           
   workflow_dispatch:               # Manually run workflow
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true # Fix Node 20 deprecation warnings
+
 permissions:                       # 🔒 minimum required
   contents: read
 
@@ -148,10 +151,10 @@ jobs:
       name: Setup TFLint
       with:
         cache: true
-        tflint_config_path: .tflint.hcl
+        tflint_config_path: terraform/.tflint.hcl
     
     - name: Init TFLint
-      run: tflint --init -c .tflint.hcl
+      run: tflint --init
       env:
         # https://github.com/terraform-linters/tflint/blob/master/docs/user-guide/plugins.md#avoiding-rate-limiting
         GITHUB_TOKEN: ${{ github.token }}
