@@ -109,6 +109,7 @@ jobs:
             images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
             tags: |                                                  # Создается несколько имеджей с разным тэгом
                 type=raw,value=latest,enable={{is_default_branch}}   # The latest tag only when the workflow runs on the repository’s default branch.
+                type=sha,prefix=git-                                 # A commit-based tag such as git-abcdef1. 
 
         - uses: docker/build-push-action@v6
           with:
@@ -117,6 +118,9 @@ jobs:
             tags: ${{ steps.meta.outputs.tags }}
             cache-from: type=gha
             cache-to: type=gha,mode=max
+            platforms: linux/amd64
+            provenance: false
+            sbom: false
 
   validate-fmt:
     needs: test
