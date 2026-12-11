@@ -124,6 +124,115 @@ flowchart LR:
 
 </details>
 
+## Terraform
+
+Press Shift + Ctrl + P -> Select Terraform, add the following peace of configuration to `settings.json`:
+
+```ini
+    "[terraform]": {
+        "editor.defaultFormatter": "hashicorp.terraform",
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file",
+        "editor.tabSize": 2,
+    },
+    "[terraform-vars]": {
+        "editor.defaultFormatter": "hashicorp.terraform",
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file",
+        "editor.tabSize": 2,
+    },
+```
+
+Install Teraform and `tflint`
+
+Links:
+
+- [Install Terraform](https://developer.hashicorp.com/terraform/install)
+- [Install Tflint](https://github.com/terraform-linters/tflint)
+
+```shell
+# On Ubuntu
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install terraform
+
+# on Fedora
+sudo dnf install -y dnf-plugins-core
+sudo dnf config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+sudo dnf -y install terraform
+```
+
+Install Tflint
+
+```shell
+curl -sSLO https://github.com/terraform-linters/tflint/releases/latest/download/tflint_linux_amd64.zip
+curl -sSLO https://github.com/terraform-linters/tflint/releases/latest/download/checksums.txt
+gh attestation verify checksums.txt -R terraform-linters/tflint
+sha256sum --ignore-missing -c checksums.txt
+unzip tflint_linux_amd64.zip
+sudo install -c -v tflint /usr/local/bin/
+```
+
+Создадим конфиг линтера с поддержкой AWS
+
+```shell
+cat <<EOF > ~/.tflint.hcl
+tflint {
+  required_version = ">= 0.50"
+}
+
+config {
+  format = "compact"
+  plugin_dir = "~/.tflint.d/plugins"
+
+  call_module_type = "local"
+  force = false
+  disabled_by_default = false
+
+  ignore_module = {
+    "terraform-aws-modules/vpc/aws"            = true
+    "terraform-aws-modules/security-group/aws" = true
+  }
+}
+
+plugin "terraform" {
+    enabled = true
+    version = "0.13.0"
+    source  = "github.com/terraform-linters/tflint-ruleset-terraform"
+    preset  = "recommended"
+}
+
+plugin "aws" {
+    enabled = true
+    version = "0.42.0"
+    source  = "github.com/terraform-linters/tflint-ruleset-aws"
+}
+
+rule "terraform_unused_required_providers" {
+  enabled = true
+}
+
+rule "terraform_naming_convention" {
+  enabled = true
+}
+
+# не нужен
+rule "terraform_standard_module_structure" {
+  enabled = false
+}
+
+rule "terraform_module_pinned_source" {
+  enabled = false
+}
+EOF
+
+tflint --init
+
+# Run inside terraform folder
+cd terraform/
+tflint
+```
+
 ## Resources
 
 ### Links
