@@ -99,9 +99,9 @@ jobs:
           run: |
               version="$(basename ${{ github.ref_name }})-${GIT_SHORT_HASH}"
               echo "VERSION=$version" >> $GITHUB_ENV
+              echo $version
 
         - name: Log into registry ${{ env.REGISTRY }}
-          id: login-ecr
           uses: docker/login-action@v3
           with:
             registry: ${{ env.REGISTRY }}
@@ -111,10 +111,9 @@ jobs:
         - uses: docker/metadata-action@v5
           id: meta
           with:
-            images: ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}
+            images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
             tags: |                                                  # Создается несколько имеджей с разным тэгом
                 type=raw,value=latest,enable={{is_default_branch}}   # The latest tag only when the workflow runs on the repository’s default branch.
-                type=raw,value=${{ env.VERSION }},enable={{is_default_branch}}                    
 
         - uses: docker/build-push-action@v6
           with:
